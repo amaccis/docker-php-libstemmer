@@ -18,7 +18,7 @@ ENV ALPINE_VERSION=${alpine_version}
 ENV LIBSTEMMER_VERSION=${libstemmer_version}
 
 ENV COMPOSER_VERSION=2.11.4
-ENV DOCKER_PHP_EXTENSION_INSTALLER_VERSION=2.13.4
+ENV MLOCATI_INSTALL_PHP_EXTENSIONS_VERSION=0.14.2
 
 COPY Makefile /usr/src
 
@@ -30,17 +30,17 @@ RUN set -eux ; \
             gcc \
             g++ \
             make ; \
-    # install https://github.com/mlocati/docker-php-extension-installer \
+    # install https://github.com/mlocati/install-php-extensions \
     curl \
         --silent \
         --fail \
         --location \
         --retry 3 \
         --output /usr/local/bin/install-php-extensions \
-        --url https://github.com/mlocati/docker-php-extension-installer/releases/download/$DOCKER_PHP_EXTENSION_INSTALLER_VERSION/install-php-extensions ; \
+        --url https://github.com/mlocati/install-php-extensions/releases/download/$MLOCATI_INSTALL_PHP_EXTENSIONS_VERSION/install-php-extensions ; \
     chmod +x /usr/local/bin/install-php-extensions ; \
-    # install ffi \
-    install-php-extensions ffi ; \
+    # install ffi (and mbstring because it's not bundled in the official images since PHP 8.6) \
+    install-php-extensions ffi mbstring ; \
     # build libstemmer \
     mkdir -p /usr/src ; \
     cd /usr/src ; \
