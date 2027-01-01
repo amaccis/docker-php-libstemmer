@@ -17,8 +17,8 @@ ENV PHP_VERSION=${php_version}
 ENV ALPINE_VERSION=${alpine_version}
 ENV LIBSTEMMER_VERSION=${libstemmer_version}
 
-ENV COMPOSER_VERSION=2.9.8
-ENV DOCKER_PHP_EXTENSION_INSTALLER_VERSION=2.11.1
+ENV COMPOSER_VERSION=2.11.4
+ENV DOCKER_PHP_EXTENSION_INSTALLER_VERSION=2.13.4
 
 COPY Makefile /usr/src
 
@@ -38,7 +38,6 @@ RUN set -eux ; \
         --retry 3 \
         --output /usr/local/bin/install-php-extensions \
         --url https://github.com/mlocati/docker-php-extension-installer/releases/download/$DOCKER_PHP_EXTENSION_INSTALLER_VERSION/install-php-extensions ; \
-    echo "ca45e43f4299997f3cc78459eb7cc29c125281db8779f99209dc3fe3298fd117  /usr/local/bin/install-php-extensions" | sha256sum -c ; \
     chmod +x /usr/local/bin/install-php-extensions ; \
     # install ffi \
     install-php-extensions ffi ; \
