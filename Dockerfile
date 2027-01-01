@@ -1,5 +1,5 @@
-ARG php_version=8.2.34
-ARG alpine_version=3.24
+ARG php_version=8.2.37
+ARG alpine_version=3.25
 ARG libstemmer_version
 
 FROM php:${php_version}-fpm-alpine${alpine_version}
